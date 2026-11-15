@@ -1,0 +1,48 @@
+# Maintainer: Jelle Spijker
+
+pkgname=omabook
+pkgver=0.1.2
+pkgrel=1
+pkgdesc="An ebook library and reader for Omarchy, with a knowledge graph of what you read and AI as a first-class citizen"
+arch=('x86_64' 'aarch64')
+url='https://github.com/jellespijker/omabook'
+# Omabook's own source is MIT. share/omabook/calibre_bridge.py runs inside
+# Calibre and is GPL-3.0-or-later; the program links Poppler (GPL).
+license=('MIT' 'GPL-3.0-or-later')
+options=('!debug')
+depends=(
+  'hicolor-icon-theme'
+  'libarchive'
+  'poppler-qt6'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-svg'
+  'qt6-wayland'
+  'xdg-desktop-portal'
+)
+optdepends=(
+  'calibre: import Calibre libraries, use its metadata plugins, and read Kindle and other converted formats'
+  'gnome-keyring: keep reading-site tokens in the keyring'
+  'folio: Omabook libraries, what is being read and "Add to Library" in the file manager'
+  'openssh: sync a library with another computer'
+)
+makedepends=('cmake' 'gcc' 'make' 'pkgconf')
+# The window tests measure text, so they need a font; the CLI tests make zips.
+checkdepends=('dbus' 'ttf-dejavu' 'zip')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('0a616f88b71a8e1445981bfde4bc41d9a19a65b5a8ea27d4f999dc3b8f3d62dd')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  ./bin/build
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  QT_QPA_PLATFORM=offscreen dbus-run-session -- ctest --test-dir build --output-on-failure
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build --prefix /usr
+}
