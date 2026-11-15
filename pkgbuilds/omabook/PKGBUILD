@@ -1,7 +1,7 @@
 # Maintainer: Jelle Spijker
 
 pkgname=omabook
-pkgver=0.1.2
+pkgver=0.1.4.1
 pkgrel=1
 pkgdesc="An ebook library and reader for Omarchy, with a knowledge graph of what you read and AI as a first-class citizen"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ makedepends=('cmake' 'gcc' 'make' 'pkgconf')
 # The window tests measure text, so they need a font; the CLI tests make zips.
 checkdepends=('dbus' 'ttf-dejavu' 'zip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0a616f88b71a8e1445981bfde4bc41d9a19a65b5a8ea27d4f999dc3b8f3d62dd')
+sha256sums=('42e660cc686484ef88068295ae63452ce190fc8aa5b4cdaae3a9c58163e8fd20')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
