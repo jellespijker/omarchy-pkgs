@@ -1,7 +1,7 @@
 # Maintainer: Jelle Spijker
 
 pkgname=omabook
-pkgver=0.1.7.1
+pkgver=0.1.8.1
 pkgrel=1
 pkgdesc="An ebook library and reader for Omarchy, with a knowledge graph of what you read and AI as a first-class citizen"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ url='https://github.com/jellespijker/omabook'
 # Omabook's own source is MIT. share/omabook/calibre_bridge.py runs inside
 # Calibre and is GPL-3.0-or-later; the program links Poppler (GPL).
 license=('MIT' 'GPL-3.0-or-later')
-options=('!debug')
+options=('!debug' '!lto')
 depends=(
   'hicolor-icon-theme'
   'libarchive'
@@ -31,7 +31,7 @@ makedepends=('cmake' 'gcc' 'make' 'pkgconf')
 # The window tests measure text, so they need a font; the CLI tests make zips.
 checkdepends=('dbus' 'ttf-dejavu' 'zip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a3a8bafd6d9c075adaeb70a0f567bf7d7215502da2d01917fddd874a8d5b7d71')
+sha256sums=('c6656ebc8d37e80d9f01d76cece0aa0f8b2a0bdf286f5605c6194734a82f174c')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
