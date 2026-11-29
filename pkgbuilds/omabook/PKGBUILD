@@ -57,8 +57,20 @@ checkdepends=('dbus' 'ttf-dejavu' 'zip' 'hyphen-en' 'hyphen-de' 'hyphen-nl')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jellespijker/omabook/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('81f57cabea4fb1860afd4f2cc5f0d96ccc6d4d6c540fa95452d53afffdc58249')
 
+# Crash reports and usage counts, so that faults can be found and fixed and the
+# author knows which releases are in use: on unless the user turns them off, said
+# at first start before anything is sent, and holding no book data, file names,
+# paths or names (docs/privacy.md in the source). The address only accepts
+# reports and is readable in any package built with it. For a package without it,
+# remove these lines from build(); -DOMABOOK_REPORTS=OFF leaves the code out too.
+# A build that sets OMABOOK_RELEASE itself (Omabook's release workflow) keeps
+# its own values.
 build() {
   cd "$srcdir/$pkgname-$pkgver"
+  if [[ ${OMABOOK_RELEASE:-} != 1 ]]; then
+    export OMABOOK_RELEASE=1 SENTRY_ENVIRONMENT=omarchy-pkgs
+    export SENTRY_DSN='https://d123d36b1859561fd1ef505ccbbc6645@o4511710464638976.ingest.de.sentry.io/4512514908618832'
+  fi
   ./bin/build
 }
 
